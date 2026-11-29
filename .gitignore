@@ -1,0 +1,15 @@
+# Build output
+**/obj
+**/bin
+
+# IDE / user files
+.vs/
+.vscode/
+
+# Android / MAUI
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db
