@@ -172,6 +172,44 @@ dotnet run --project GymMobile -f net10.0-android
 
 (Each command asks you which device to use if more than one is available.)
 
+### Automatic Hot Reload (optional)
+
+Hot Reload shows your code changes in the running app **without restarting it**. Layout (XAML) changes apply by themselves. Code (C#) changes need the extra setup below to apply automatically.
+
+> This was set up and tested on Windows with an Android emulator. On a Mac it should work the same way, but it has not been tested there yet.
+
+1. Install the extension **Run on Save** (by `pucelle`): https://marketplace.visualstudio.com/items?itemName=pucelle.run-on-save
+2. Press `Cmd + Shift + P`, run **Preferences: Open User Settings (JSON)**, and add these two lines inside the `{ }`:
+
+```json
+"csharp.experimental.debug.hotReload": true,
+"csharp.debug.hotReloadOnSave": false,
+```
+
+3. Press `Cmd + Shift + P`, run **Preferences: Open Workspace Settings (JSON)**, and add these inside the `{ }`:
+
+```json
+"files.autoSave": "afterDelay",
+"files.autoSaveDelay": 1000,
+"runOnSave.commands": [
+  {
+    "match": ".*\\.cs$",
+    "command": "csdevkit.debug.hotReload",
+    "runIn": "vscode"
+  }
+],
+```
+
+4. Press `Cmd + Shift + P` and run **Developer: Reload Window**.
+
+Now press **F5**, change some code inside a method, and stop typing for a second. The change appears in the running app. Then trigger that code again (for example tap the button) to see the new behaviour.
+
+Good to know:
+- The two settings in step 2 must go in your **User** settings. VS Code ignores `csharp.experimental.debug.hotReload` in workspace settings.
+- Hot Reload only changes code that runs **after** the edit. A message that is already on screen stays as it was.
+- Adding new fields or changing method signatures usually needs a restart (press the stop button, then F5).
+- If nothing updates, open **View > Output** and choose **C# Hot Reload** from the drop-down to see what it says.
+
 ---
 
 ## Working on the app with Claude
